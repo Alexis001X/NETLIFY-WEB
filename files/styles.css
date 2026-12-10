@@ -1,0 +1,347 @@
+/* ==========================================================================
+   1. VARIABLES DE COLOR Y TEMA (Paleta: Verde, Negro, Azul y Blanco)
+   Define los colores base para el modo claro por defecto, espaciados
+   fluidos y escala tipográfica adaptable mediante clamp().
+   ========================================================================== */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #e8eff8;
+  --text: #0b1120;
+  --muted: #475569;
+  --accent: #1d4ed8;        /* Azul principal */
+  --accent-green: #10b981;  /* Verde esmeralda de acento */
+  --accent-text: #ffffff;
+  --border: #cbd5e1;
+  --shadow: 0 14px 32px rgba(11, 17, 32, 0.12);
+  --glow: linear-gradient(135deg, #1d4ed8 0%, #10b981 100%);
+
+  --space: clamp(1rem, 2.5vw, 2rem);
+  --space-lg: clamp(2.5rem, 6vw, 5rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+  --fs-h1: clamp(2.1rem, 1.3rem + 3.8vw, 3.8rem);
+  --fs-h2: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+}
+
+/* ==========================================================================
+   2. MODO OSCURO (Negro, Azul eléctrico, Verde neón y Blanco)
+   Sobrescribe las variables CSS cuando <body> tiene la clase .dark.
+   ========================================================================== */
+body.dark {
+  --bg: #070b12;            /* Negro profundo */
+  --surface: #0f172a;       /* Negro azulado para tarjetas */
+  --surface-alt: #0b1220;
+  --text: #f8fafc;          /* Blanco limpio */
+  --muted: #94a3b8;
+  --accent: #3b82f6;        /* Azul brillante */
+  --accent-green: #22c55e;  /* Verde vibrante */
+  --accent-text: #070b12;
+  --border: #1e293b;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   3. ESTILOS BASE Y ACCESIBILIDAD
+   Reseteo mínimo, tipografía moderna, scroll suave y anillo de foco visible.
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); margin-bottom: 0.5rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; }
+
+/* ==========================================================================
+   4. ENCABEZADO Y BARRA DE NAVEGACIÓN (Flexbox Sticky)
+   Mantiene la marca, los enlaces y el selector de tema fijos en la parte
+   superior, añadiendo sombra al hacer scroll (.scrolled desde JS).
+   ========================================================================== */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space);
+  padding: 0.85rem var(--space);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s, background 0.3s;
+}
+.site-header.scrolled { box-shadow: var(--shadow); }
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  font-weight: 800; font-size: 1.25rem; text-decoration: none;
+}
+.brand-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 12px var(--accent-green);
+}
+.nav-list { display: flex; flex-wrap: wrap; gap: clamp(0.75rem, 2vw, 1.75rem); list-style: none; padding: 0; }
+.nav-list a { text-decoration: none; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+.nav-list a:hover { color: var(--accent-green); }
+
+/* ==========================================================================
+   5. BOTONES INTERACTIVOS
+   Botón primario con degradado azul-verde y variante fantasma (.btn-ghost).
+   ========================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  cursor: pointer; font: inherit; font-weight: 600; text-decoration: none;
+  padding: 0.7em 1.35em; border-radius: 0.75rem;
+  border: 2px solid transparent;
+  background: var(--glow); color: #ffffff;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); filter: brightness(1.06); }
+.btn:active { transform: translateY(0); }
+.btn-ghost {
+  background: transparent; color: var(--accent);
+  border-color: var(--accent);
+}
+.btn-ghost:hover { background: var(--accent); color: #ffffff; }
+
+/* ==========================================================================
+   6. PORTADA PRINCIPAL (HERO) Y TELÉFONO ANIMADO
+   Diseño en 2 columnas con insignia de lanzamiento, animación de entrada y
+   maqueta de smartphone con brillo azul-verde y reloj en tiempo real.
+   ========================================================================== */
+.hero {
+  display: grid; grid-template-columns: 1.3fr 1fr; align-items: center;
+  gap: var(--space);
+  padding: var(--space-lg) var(--space);
+  max-width: 1200px; margin-inline: auto;
+}
+.hero-badge {
+  display: inline-block; margin-bottom: 1rem;
+  padding: 0.35rem 0.85rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 700;
+  background: rgba(16, 185, 129, 0.14); color: var(--accent-green);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.hero-text p { max-width: 55ch; margin: 1rem 0 1.5rem; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-text { animation: slideIn 0.8s ease-out both; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+
+.hero-phone { display: flex; justify-content: center; }
+.phone {
+  width: clamp(165px, 22vw, 240px); aspect-ratio: 9 / 18;
+  background: #070b12; border-radius: 2.2rem; padding: 0.65rem;
+  border: 2px solid var(--accent);
+  box-shadow: 0 20px 45px rgba(29, 78, 216, 0.28), 0 0 25px rgba(16, 185, 129, 0.2);
+  animation: float 4s ease-in-out infinite;
+}
+.screen {
+  width: 100%; height: 100%; border-radius: 1.6rem;
+  background: linear-gradient(160deg, #0b1120 0%, #1d4ed8 60%, #10b981 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: 14%; gap: 0.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: #ffffff;
+}
+.phone-notch { width: 38%; height: 8px; border-radius: 999px; background: rgba(7, 11, 18, 0.85); margin-bottom: 14%; }
+.phone-sub { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.9; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+/* ==========================================================================
+   7. SECCIONES GENERALES Y CUADRÍCULAS (CSS Grid)
+   Contenedores centrados, fondos alternos (.alt) y rejillas responsivas.
+   ========================================================================== */
+.section { padding: var(--space-lg) var(--space); max-width: 1200px; margin-inline: auto; }
+.section.alt { max-width: none; background: var(--surface-alt); }
+.section.alt > * { max-width: 1200px; margin-inline: auto; }
+.section-intro { color: var(--muted); margin-bottom: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.25rem; }
+
+/* ==========================================================================
+   8. FILTROS DEL CATÁLOGO Y TARJETAS DE PRODUCTO
+   Botones tipo píldora (.chip) y tarjetas elevadas (.card) con insignia de
+   gama, especificaciones resumidas y precios destacados.
+   ========================================================================== */
+.filters { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: var(--space); }
+.chip {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0.45em 1.1em; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.chip:hover { border-color: var(--accent-green); transform: translateY(-2px); }
+.chip.active { background: var(--glow); color: #ffffff; border-color: transparent; }
+
+.card {
+  display: flex; flex-direction: column; gap: 0.55rem;
+  padding: 1.35rem; border-radius: 1.1rem;
+  background: var(--surface); border: 1px solid var(--border);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--accent-green); }
+.card .tag {
+  align-self: flex-start; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+  background: rgba(29, 78, 216, 0.12); color: var(--accent);
+}
+.card .specs { color: var(--muted); font-size: 0.92rem; flex: 1; }
+.card .price { font-size: 1.55rem; font-weight: 800; color: var(--accent-green); }
+.card .thumb {
+  height: 120px; border-radius: 0.85rem;
+  background: linear-gradient(135deg, #0b1120 0%, #1d4ed8 65%, #10b981 100%);
+  display: grid; place-items: center;
+  font-size: 2.2rem; font-weight: 800; color: #ffffff; letter-spacing: -0.03em;
+}
+.card.pop { animation: pop 0.4s ease-out both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+
+/* ==========================================================================
+   9. PLAN DE CAMBIO (Lista numerada de pasos)
+   ========================================================================== */
+.steps { margin: 1rem 0 1.5rem 1.25rem; max-width: 60ch; display: grid; gap: 0.6rem; }
+
+/* ==========================================================================
+   10. SECCIÓN CONTACTO (Formulario, Tarjeta de datos y Mapa)
+   Distribuye en 2 columnas el formulario de contacto y la columna derecha
+   con la tarjeta de dirección/teléfono y el iframe del mapa.
+   ========================================================================== */
+.contact-layout {
+  display: grid; grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space); align-items: start;
+}
+.contact-form:hover, .contact-card:hover, .map-card:hover { transform: none; }
+.contact-side { display: flex; flex-direction: column; gap: var(--space); }
+.contact-details { list-style: none; padding: 0; display: grid; gap: 0.55rem; font-size: 0.96rem; }
+.contact-details a { color: var(--accent-green); text-decoration: none; font-weight: 600; }
+.contact-details a:hover { text-decoration: underline; }
+
+.map-card { padding: 0; overflow: hidden; height: 260px; }
+.map-card iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Campos de formulario reutilizados en Contacto y Modal de Compra */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+.form-group label { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  font: inherit; padding: 0.65rem 0.85rem; border-radius: 0.65rem;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { outline: none; border-color: var(--accent-green); }
+.form-feedback { min-height: 1.25rem; font-size: 0.92rem; font-weight: 600; color: var(--accent-green); }
+.form-feedback.error { color: #ef4444; }
+
+/* ==========================================================================
+   11. MODAL DE INTERFAZ DE COMPRA DE PRODUCTO
+   Ventana emergente centrada con fondo difuminado, ficha técnica completa,
+   selector de color/cantidad y botones de compra directa o por WhatsApp.
+   ========================================================================== */
+.modal[hidden] { display: none; }
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center; padding: 1rem;
+}
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(7, 11, 18, 0.72);
+  backdrop-filter: blur(6px);
+}
+.modal-dialog {
+  position: relative; z-index: 1;
+  width: min(640px, 100%); max-height: 90vh; overflow-y: auto;
+  padding: 1.75rem; gap: 1rem;
+}
+.modal-dialog:hover { transform: none; }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.modal-close:hover { border-color: var(--accent-green); color: var(--accent-green); }
+.modal-header { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; align-items: center; }
+.modal-thumb {
+  height: 110px; border-radius: 0.9rem;
+  background: var(--glow); color: #ffffff;
+  display: grid; place-items: center; font-size: 2.4rem; font-weight: 800;
+}
+.modal-brand { color: var(--muted); font-size: 0.95rem; }
+.modal-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; margin-top: 0.25rem; }
+.modal-warranty { font-size: 0.85rem; color: var(--muted); }
+.modal-desc { color: var(--text); font-size: 0.98rem; }
+.modal-specs-box {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 0.85rem; padding: 1rem;
+}
+.modal-specs-box h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent-green); }
+.modal-specs-list { list-style: none; padding: 0; display: grid; gap: 0.35rem; font-size: 0.92rem; }
+.modal-purchase { display: flex; flex-direction: column; gap: 0.85rem; }
+.modal-total-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 1.1rem;
+}
+.modal-total-row strong { color: var(--accent-green); font-size: 1.35rem; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ==========================================================================
+   12. PIE DE PÁGINA (Flexbox)
+   ========================================================================== */
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space);
+  padding: var(--space); background: var(--surface); border-top: 1px solid var(--border);
+}
+.footer-col { display: flex; flex-direction: column; gap: 0.25rem; }
+.footer-col a { color: var(--accent-green); }
+
+/* ==========================================================================
+   13. BOTÓN FLOTANTE DE WHATSAPP Y BOTÓN "VOLVER ARRIBA"
+   Posicionamiento fijo en esquina inferior derecha con transición de entrada.
+   ========================================================================== */
+.whatsapp-float {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.15rem; border-radius: 999px;
+  background: #10b981; color: #ffffff;
+  font-weight: 700; text-decoration: none;
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.42);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.whatsapp-float:hover { transform: translateY(-3px) scale(1.03); background: #059669; }
+
+.to-top {
+  position: fixed; right: 1.25rem; bottom: 5.1rem; z-index: 25;
+  padding: 0.55em 0.95em;
+  opacity: 0; pointer-events: none;
+}
+.to-top.visible { opacity: 1; pointer-events: auto; }
+
+/* ==========================================================================
+   14. DISEÑO RESPONSIVO Y PREFERENCIA DE MOVIMIENTO REDUCIDO
+   Adapta columnas de portada, contacto, modal y cabecera en pantallas móviles.
+   ========================================================================== */
+@media (max-width: 860px) {
+  .hero, .contact-layout { grid-template-columns: 1fr; }
+  .hero { text-align: center; }
+  .hero-text p { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-phone { order: -1; }
+  .site-header { justify-content: center; }
+}
+@media (max-width: 540px) {
+  .nav-list { justify-content: center; }
+  .site-footer { flex-direction: column; }
+  .form-row, .modal-header { grid-template-columns: 1fr; }
+  .wa-label { display: none; }
+  .whatsapp-float { padding: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
